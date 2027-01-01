@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Workout Reja — ATA WORKOUT</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --sky: #38bdf8;
+      --green: #22c55e;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --yellow: #eab308;
+      --red: #ef4444;
+      --red-dark: #dc2626;
+      --indigo: #6366f1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: 130px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==================== 1. SPLASH SCREEN ==================== */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: radial-gradient(circle at 50% 35%, #0f172a 0%, #070b14 60%, #020617 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 22px 30px;
+      transition: opacity 600ms ease;
+    }
+
+    #splash-screen.splash-hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .splash-brand {
+      margin: 0;
+      padding-top: clamp(32px, 12vh, 96px);
+      text-align: center;
+      user-select: none;
+    }
+
+    .splash-ata {
+      margin: 0;
+      font-size: clamp(3.6rem, 15vw, 5.2rem);
+      font-weight: 900;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      background: linear-gradient(120deg, #7dd3fc 0%, #ffffff 30%, #6ee7b7 55%, #ffffff 78%, #7dd3fc 100%);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      text-shadow: 0 0 32px rgba(56, 189, 248, 0.25);
+      animation: ataWind 6s ease-in-out infinite;
+    }
+
+    @keyframes ataWind {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .splash-workout {
+      margin: 10px 0 0;
+      font-size: clamp(0.95rem, 3.8vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.78);
+    }
+
+    .splash-fact-zone {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 20px;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .splash-bottom {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .splash-fact-text {
+      margin: 0;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      font-weight: 500;
+      background: transparent;
+      border: 0;
+    }
+
+    .splash-skip-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 46px;
+    }
+
+    .splash-progress-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      transition: opacity 320ms ease, visibility 320ms ease;
+    }
+
+    .splash-progress-wrap.hidden-bar {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      overflow: hidden;
+    }
+
+    .splash-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #6ee7b7 100%);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+      animation: splashBarFill 5000ms linear forwards;
+    }
+
+    @keyframes splashBarFill {
+      from { width: 0%; }
+      to   { width: 100%; }
+    }
+
+    .splash-skip-btn {
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.2);
+      color: #e0f2fe;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.18);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 420ms ease, transform 420ms ease, visibility 420ms ease;
+    }
+
+    .splash-skip-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .splash-skip-btn.visible:active {
+      transform: scale(0.96);
+    }
+
+    /* ==================== YASHIL CHIROQ & TOASTLAR ==================== */
+    #green-flash-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 185, 129, 0.42);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 9998;
+      transition: opacity 120ms ease;
+    }
+
+    #green-flash-overlay.active {
+      opacity: 1;
+    }
+
+    #flash-banner {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #064e3b;
+      border: 1px solid #34d399;
+      color: #d1fae5;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.25);
+      white-space: nowrap;
+    }
+
+    #undo-toast {
+      position: fixed;
+      left: 16px;
+      right: 92px;
+      bottom: 22px;
+      z-index: 3500;
+      max-width: 340px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    #storage-warning-toast {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9997;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: rgba(127, 29, 29, 0.95);
+      border: 1px solid var(--red);
+      color: #fecaca;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    /* ==================== 2. DOIMIY YUQORI SARLAVHA ==================== */
+    .sticky-brand-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .sticky-brand-inner {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .sticky-brand-ata {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #7dd3fc 0%, #ffffff 50%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sticky-brand-workout {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(203, 213, 225, 0.88);
+    }
+
+    /* ==================== ASOSIY JOYLASHUV ==================== */
+    .app-container {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 12px 12px 0;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 480px) {
+      .header-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .date-trigger {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1.5px solid #38bdf8;
+      border-radius: 12px;
+      color: inherit;
+      padding: 8px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.28);
+      transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .date-trigger:hover {
+      background: rgba(56, 189, 248, 0.22);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.38);
+    }
+
+    .date-trigger:active {
+      transform: scale(0.96);
+    }
+
+    .live-clock {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .live-time-meta {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .date-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-rest-toggle {
+      flex: 1;
+      border-color: rgba(99, 102, 241, 0.45);
+      background: rgba(99, 102, 241, 0.14);
+      color: #c7d2fe;
+    }
+
+    .btn-edit-toggle {
+      flex: 1;
+    }
+
+    .btn-edit-toggle.active {
+      border-color: #818cf8;
+      background: rgba(99, 102, 241, 0.28);
+      color: #e0e7ff;
+    }
+
+    .btn-green {
+      background: var(--green);
+      border: 0;
+      color: #022c22;
+      font-weight: 800;
+    }
+
+    .btn-red {
+      background: var(--red-dark);
+      border: 0;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    /* Hafta kunlari */
+    .week-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .day-tab {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 8px 2px;
+      color: #cbd5e1;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .day-tab:active {
+      transform: scale(0.95);
+    }
+
+    .day-tab.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--sky);
+      color: #e0f2fe;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.22);
+    }
+
+    .day-tab.today {
+      box-shadow: inset 0 -2px 0 var(--emerald);
+    }
+
+    .day-tab.active.today {
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.22), inset 0 -2px 0 var(--emerald);
+    }
+
+    .day-tab-label {
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .day-tab-meta {
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--muted);
+    }
+
+    .day-tab.active .day-tab-meta {
+      color: #bae6fd;
+    }
+
+    /* Kunlik progress + Streak + Kundalik izoh */
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky), var(--green));
+      transition: width 0.3s ease;
+    }
+
+    .progress-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .stats-strip {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(51, 65, 85, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fed7aa;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+
+    .daily-note-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Yig'iluvchi dam olish vaqti */
+    .collapse-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 0;
+      background: rgba(30, 41, 59, 0.78);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .collapse-panel {
+      margin-top: 12px;
+      padding: 0 4px 2px;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: var(--sky);
+    }
+
+    .field-num {
+      width: 68px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .helper-text {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 8px 0 0;
+      line-height: 1.45;
+    }
+
+    .edit-banner {
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #c7d2fe;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    /* Qulf oynasi */
+    .lock-wrapper {
+      position: relative;
+      min-height: 150px;
+    }
+
+    .lock-blur {
+      filter: blur(5px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      border-radius: 20px;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .lock-icon {
+      font-size: 38px;
+      margin-bottom: 8px;
+    }
+
+    .lock-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .lock-fairness {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-top: 8px;
+      max-width: 300px;
+      line-height: 1.45;
+    }
+
+    .lock-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 280px;
+      line-height: 1.45;
+    }
+
+    /* Dam olish kuni kartasi */
+    .rest-day-card {
+      background: linear-gradient(145deg, rgba(49, 46, 129, 0.48), rgba(15, 23, 42, 0.94));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 20px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .rest-tips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .rest-tip {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 13px;
+      padding: 10px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #c7d2fe;
+    }
+
+    /* Mashqlar ro'yxati */
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .exercise-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .ex-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ex-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .ex-meta {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ex-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .ex-weight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .ex-pr-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
+    .ex-note-text {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      font-style: italic;
+    }
+
+    .ex-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-icon-sm:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-del {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(220, 38, 38, 0.16);
+      color: #fca5a5;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-del:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .sets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .set-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .set-btn:active:not(:disabled) {
+      transform: scale(0.9);
+    }
+
+    .set-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .set-btn.done {
+      background: var(--green);
+      border-color: #4ade80;
+      color: #022c22;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
+    }
+
+    /* Mashq qo'shish / tahrirlash formasi */
+    .add-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .add-optional-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .add-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* ==================== MODALLAR ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(2, 6, 23, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .pill-amber {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .pill-sky {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .pill-green {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .pill-yellow {
+      background: rgba(234, 179, 8, 0.18);
+      color: #facc15;
+      border: 1px solid rgba(234, 179, 8, 0.4);
+    }
+
+    .pill-red {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .pill-indigo {
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.4);
+    }
+
+    .rest-big-timer {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--sky);
+      margin: 14px 0 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .confirm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .summary-close-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--red-dark);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .summary-close-x:active {
+      transform: scale(0.92);
+    }
+
+    /* 100% natija uchun 🔥 va 💪 bayramona stikerlari */
+    #celebration-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 5001;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #day-summary-modal .modal-card {
+      position: relative;
+      z-index: 5002;
+    }
+
+    .celebration-emoji {
+      position: fixed;
+      left: 50%;
+      top: 52%;
+      font-size: 28px;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      opacity: 1;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+      animation: emojiBurst var(--dur, 2.6s) cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+    }
+
+    @keyframes emojiBurst {
+      0% {
+        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      55% {
+        transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty-peak, -220px))) scale(var(--sc, 1.15)) rotate(var(--rot, 25deg));
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx-end, 0px)), calc(-50% + var(--ty-end, 180px))) scale(calc(var(--sc, 1) * 0.85)) rotate(calc(var(--rot, 25deg) * 1.8));
+        opacity: 0;
+      }
+    }
+
+    /* Kalendar modali */
+    .cal-card {
+      max-width: 440px;
+      text-align: left;
+      padding: 16px 14px 18px;
+    }
+
+    .cal-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cal-top-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #e2e8f0;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .backup-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: #4ade80;
+    }
+
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .cal-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cal-month-summary {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 7px 12px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--dim);
+      margin-bottom: 6px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-day-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 4px 1px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .cal-day-btn.selected {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--sky);
+      color: #e0f2fe;
+    }
+
+    .cal-detail {
+      margin-top: 12px;
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .cal-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cal-detail-note {
+      font-size: 11.5px;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
+    }
+
+    .cal-detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-top: 1px solid rgba(30, 41, 59, 0.9);
+    }
+
+    .cal-detail-row:first-child {
+      border-top: 0;
+      padding-top: 2px;
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* ==================== SUZUVCHI SEKUNDNOMER ==================== */
+    #sw-panel {
+      position: fixed;
+      right: 16px;
+      bottom: 92px;
+      z-index: 3001;
+      width: 256px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .sw-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sw-display {
+      font-size: 32px;
+      font-weight: 900;
+      text-align: center;
+      color: var(--sky);
+      margin: 12px 0;
+    }
+
+    #sw-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 3000;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--sky);
+      color: #082f49;
+      font-weight: 900;
+      box-shadow: 0 12px 26px rgba(56, 189, 248, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+      cursor: pointer;
+    }
+
+    #sw-fab:active {
+      transform: scale(0.94);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. SPLASH SCREEN -->
+  <div id="splash-screen" role="dialog" aria-label="ATA workout yuklanish oynasi">
+    <div class="splash-brand">
+      <h1 class="splash-ata">ATA</h1>
+      <p class="splash-workout">workout</p>
+    </div>
+
+    <div class="splash-fact-zone">
+      <p id="splash-fact-text" class="splash-fact-text"></p>
+    </div>
+
+    <div class="splash-bottom">
+      <div class="splash-skip-row">
+        <div id="splash-progress-wrap" class="splash-progress-wrap" aria-hidden="true">
+          <div class="splash-progress-track">
+            <div class="splash-progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" id="splash-skip-btn" class="splash-skip-btn" onclick="hideSplashScreen()">
+          O'tkazib yuborish →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yashil chiroq va xabarnomalar -->
+  <div id="green-flash-overlay"></div>
+  <div id="flash-banner" class="hidden">✅ Boshlashingiz mumkin!</div>
+  <div id="storage-warning-toast" class="hidden"></div>
+
+  <!-- 4s Undo toast -->
+  <div id="undo-toast" class="hidden">
+    <span id="undo-toast-text" style="font-size:12px;font-weight:700;color:#e2e8f0;">O'zgarish bajarildi</span>
+    <button type="button" class="btn" style="padding:5px 10px;border-color:rgba(56,189,248,0.5);color:#7dd3fc;background:rgba(56,189,248,0.14);" onclick="performUndo()">
+      Qaytarish
+    </button>
+  </div>
+
+  <!-- 2. Doimiy ixcham ATA WORKOUT sarlavhasi -->
+  <div class="sticky-brand-bar" aria-label="ATA WORKOUT">
+    <div class="sticky-brand-inner">
+      <span class="sticky-brand-ata">ATA</span>
+      <span class="sticky-brand-workout">WORKOUT</span>
+    </div>
+  </div>
+
+  <!-- ASOSIY ILOVA -->
+  <main class="app-container">
+
+    <!-- 3. Toshkent vaqti va Kalendar tugmasi -->
+    <header class="card">
+      <div class="header-top">
+        <div class="date-row">
+          <button type="button" class="date-trigger" onclick="openCalendarModal()" aria-label="Kalendarni ochish">
+            <div id="live-date-btn" class="live-clock tabular">01.01.2027</div>
+            <div class="date-sub">📅 Kalendar</div>
+          </button>
+          <div id="live-time-meta" class="live-time-meta tabular">Yuklanmoqda...</div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="edit-plan-btn" class="btn btn-edit-toggle" onclick="toggleEditPlanMode()">
+            ✏️ Rejani tahrirlash
+          </button>
+          <button type="button" id="rest-day-btn" class="btn btn-rest-toggle" onclick="toggleRestDay()">
+            🌙 Dam olish kuni
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 4. Hafta kunlari paneli -->
+    <nav id="week-bar" class="week-bar" aria-label="Hafta kunlari"></nav>
+
+    <!-- 5. Kunlik progress + Streak + Kundalik izoh -->
+    <section class="card">
+      <div class="progress-head">
+        <span id="day-summary-title" style="font-weight:700;color:#e2e8f0;">Kunlik progress</span>
+        <strong id="day-percent-text" class="tabular" style="color:#4ade80;">0%</strong>
+      </div>
+      <div class="progress-track">
+        <div id="day-progress-bar" class="progress-fill"></div>
+      </div>
+      <div class="progress-foot">
+        <span>Haftalik o'rtacha (dam olish kunlarisiz)</span>
+        <strong id="week-percent-text" class="tabular" style="color:#f1f5f9;">0%</strong>
+      </div>
+
+      <div class="stats-strip">
+        <div id="streak-badge" class="streak-badge tabular">🔥 0 kun ketma-ket • Rekord: 0</div>
+        <div class="daily-note-row">
+          <input id="daily-note-input" type="text" maxlength="100" class="field" style="flex:1;padding:7px 11px;font-size:12px;"
+            placeholder="Kunlik izoh..." />
+          <button type="button" id="save-daily-note-btn" class="btn" style="padding:7px 11px;font-size:11.5px;border-color:rgba(56,189,248,0.45);color:#7dd3fc;"
+            onclick="saveDailyNote(this)">Saqlash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Yig'iluvchi umumiy Dam olish vaqti (min 30s) -->
+    <section class="card" style="padding:10px 12px;">
+      <button type="button" class="collapse-header" onclick="toggleRestConfig()">
+        <span>⏱ Dam olish vaqti — <span id="rest-summary-label" class="tabular" style="color:var(--sky);">00:30</span></span>
+        <span id="rest-config-chevron" style="font-size:11px;color:var(--muted);">▼</span>
+      </button>
+
+      <div id="rest-config-panel" class="collapse-panel hidden">
+        <div class="input-row">
+          <input id="rest-min-input" type="number" min="0" max="60" value="0" class="field field-num" aria-label="Daqiqa" />
+          <span style="font-size:12px;color:var(--muted);">daq</span>
+          <input id="rest-sec-input" type="number" min="0" max="59" value="30" class="field field-num" aria-label="Soniya" />
+          <span style="font-size:12px;color:var(--muted);">son</span>
+          <button type="button" class="btn btn-green" style="margin-left:auto;padding:10px 16px;" onclick="saveGlobalRestDuration()">
+            Saqlash
+          </button>
+        </div>
+        <p class="helper-text">Bu vaqt barcha hafta kunlari va barcha podxodlar uchun bir xil qo'llaniladi.</p>
+        <p class="helper-text" style="margin-top:4px;color:var(--sky);">Minimal dam olish vaqti: 30 soniya</p>
+      </div>
+    </section>
+
+    <!-- Tahrirlash rejimi haqida bildirishnoma -->
+    <div id="edit-mode-banner" class="edit-banner hidden">
+      ✏️ Tahrirlash rejimi faol: mashq qo'shish/tahrirlash, ↑/↓ bilan tartiblash, o'chirish va Dam olish kunini o'zgartirish mumkin.
+    </div>
+
+    <!-- Qulf qatlami + Mashqlar + Mashq qo'shish -->
+    <div class="lock-wrapper">
+      <div id="date-lock-overlay" class="lock-overlay hidden">
+        <div class="lock-icon">🔒</div>
+        <div id="date-lock-message" class="lock-title"></div>
+        <div class="lock-fairness">Adolat va halollik — eng katta yutuq. O'zingizni aldamang, faqat bugungi kunning mashqlarini belgilang.</div>
+        <div class="lock-sub">(Rejani tahrirlash uchun yuqoridagi "Rejani tahrirlash" tugmasini bosing.)</div>
+      </div>
+
+      <div id="editable-area">
+        <section id="rest-day-card" class="rest-day-card hidden">
+          <div style="font-size:38px;margin-bottom:8px;">🌙</div>
+          <h2 style="margin:0 0 6px;font-size:18px;color:#e0e7ff;">Bugun — Dam olish kuni</h2>
+          <p style="margin:0 auto;max-width:340px;font-size:13px;line-height:1.5;color:rgba(199,210,254,0.88);">
+            Mushaklar dam olishi va tiklanishi kerak. Bugun kuch yig'ib, ertangi mashg'ulotga tayyorlaning.
+          </p>
+          <div class="rest-tips">
+            <div class="rest-tip">💧 Suv iching</div>
+            <div class="rest-tip">🧘 Cho'zilish</div>
+            <div class="rest-tip">😴 Sifatli uyqu</div>
+          </div>
+        </section>
+
+        <section id="exercise-list" class="exercise-list"></section>
+
+        <!-- Mashq qo'shish / tahrirlash paneli -->
+        <section class="card" style="padding:10px 12px;">
+          <button type="button" id="add-toggle-btn" class="btn btn-green" style="width:100%;padding:12px;font-size:14px;" onclick="openNewExerciseForm()">
+            ＋ Mashq qo'shish
+          </button>
+
+          <form id="add-exercise-panel" class="hidden" style="margin-top:12px;" onsubmit="handleSaveExercise(event)">
+            <div id="form-mode-label" style="font-size:11.5px;font-weight:800;color:#7dd3fc;margin-bottom:6px;">Yangi mashq qo'shish</div>
+            <input id="ex-name" type="text" required placeholder="Mashq nomi (masalan: Turnik)" class="field" style="width:100%;" />
+            <div class="add-grid">
+              <select id="ex-type" class="field" aria-label="Turi">
+                <option value="reps">Reps</option>
+                <option value="time">Soniya</option>
+              </select>
+              <input id="ex-sets" type="number" min="1" max="20" value="3" placeholder="Podxod" class="field" style="text-align:center;" aria-label="Podxod soni" />
+              <input id="ex-val" type="number" min="1" max="600" value="12" placeholder="Soni" class="field" style="text-align:center;" aria-label="Reps yoki soniya" />
+            </div>
+            <div class="add-optional-grid">
+              <input id="ex-weight" type="number" min="0" max="500" step="0.5" placeholder="Vazn (kg)" class="field" style="text-align:center;" aria-label="Vazn kg ixtiyoriy" />
+              <input id="ex-note" type="text" maxlength="80" placeholder="Izoh (ixtiyoriy)" class="field" aria-label="Izoh ixtiyoriy" />
+            </div>
+            <div class="add-actions">
+              <button type="button" class="btn" style="padding:10px;" onclick="closeExerciseForm()">Bekor qilish</button>
+              <button type="submit" class="btn btn-green" style="padding:10px;">Saqlash</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- 8a. Majburiy dam olish modali (uzluksiz taymer, Pause yo'q) -->
+  <div id="rest-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="pill pill-amber">MAJBURIY DAM OLISH</div>
+      <h2 style="margin:0 0 6px;font-size:21px;">Dam oling!</h2>
+      <p id="rest-modal-sub" style="margin:0;font-size:13px;color:var(--muted);">Keyingi podxodgacha kutib turing</p>
+      <div id="rest-countdown" class="rest-big-timer tabular">00:30</div>
+      <p style="margin:0;font-size:11.5px;color:var(--dim);">Vaqt tugaguncha podxod tugmalari bloklangan</p>
+    </div>
+  </div>
+
+  <!-- 8b. Oddiy podxod uchun tezkor tasdiq oynasi (taymersiz) -->
+  <div id="set-confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="pill pill-sky">TASDIQLASH</div>
+      <h2 style="margin:0 0 8px;font-size:19px;line-height:1.35;">Podxodni yakunlaysizmi?</h2>
+      <p id="set-confirm-sub" style="margin:0;font-size:13px;color:var(--muted);line-height:1.5;"></p>
+      <div class="confirm-grid">
+        <button type="button" class="btn btn-red" style="padding:12px;font-size:14px;" onclick="cancelSetConfirm()">Yo'q</button>
+        <button type="button" class="btn btn-green" style="padding:12px;font-size:14px;" onclick="confirmRegularSet()">Ha</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8c. Oxirgi podxodda 10 soniyalik tasdiq oynasi -->
+  <div id="finish-confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="pill pill-sky">OXIRGI PODXOD</div>
+      <h2 style="margin:0 0 8px;font-size:19px;line-height:1.35;">Kunni tugatishga ishonchingiz komilmi?</h2>
+      <div class="confirm-grid">
+        <button type="button" class="btn btn-red" style="padding:12px;font-size:14px;" onclick="cancelFinishDay()">Yo'q</button>
+        <button type="button" id="confirm-yes-btn" class="btn btn-green" style="padding:12px;font-size:14px;" disabled onclick="confirmFinishDay()">Ha (10s)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8d. Kun yakuni natija modali (faqat qizil X bilan yopiladi) -->
+  <div id="day-summary-modal" class="modal-backdrop hidden">
+    <div id="celebration-layer" aria-hidden="true"></div>
+    <div class="modal-card" style="padding-top:34px;">
+      <button type="button" class="summary-close-x" aria-label="Yopish" onclick="closeDaySummaryModal()">✕</button>
+      <div id="summary-badge" class="pill pill-green"></div>
+      <h2 id="summary-headline" style="margin:0 0 10px;font-size:19px;line-height:1.35;"></h2>
+      <p id="summary-critique" style="margin:0 0 10px;font-size:13.5px;color:#e2e8f0;line-height:1.5;"></p>
+      <p id="summary-motivation" style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;"></p>
+    </div>
+  </div>
+
+  <!-- 9. Interaktiv Kalendar -->
+  <div id="calendar-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCalendarModal();">
+    <div class="modal-card cal-card">
+      <div class="cal-top-bar">
+        <div class="cal-top-icons">
+          <button type="button" class="cal-icon-btn" title="Zaxiralash (JSON eksport)" aria-label="Zaxiralash" onclick="exportBackupJson()">💾</button>
+          <button type="button" class="cal-icon-btn" title="Tiklash (JSON import)" aria-label="Tiklash" onclick="triggerImportBackup()">📂</button>
+          <input type="file" id="backup-file-input" accept="application/json,.json" class="hidden" onchange="handleImportBackup(event)" />
+          <span id="backup-status" class="backup-status hidden"></span>
+        </div>
+        <button type="button" class="btn" style="padding:7px 14px;font-size:12px;" onclick="closeCalendarModal()">Yopish</button>
+      </div>
+
+      <div class="cal-head">
+        <button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(-1)">◀</button>
+        <strong id="calendar-month-title" style="font-size:15px;"></strong>
+        <button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(1)">▶</button>
+      </div>
+
+      <div id="cal-month-summary" class="cal-month-summary tabular">
+        <span>🟢 100% kunlar: 0</span>
+        <span>✅ Jami podxod: 0</span>
+      </div>
+
+      <div class="cal-weekdays">
+        <span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sh</span><span>Ya</span>
+      </div>
+      <div id="calendar-grid" class="cal-grid"></div>
+
+      <div id="calendar-day-detail" class="cal-detail"></div>
+
+      <div class="cal-legend">
+        <span>🟢 100%</span>
+        <span>🟡 70–99%</span>
+        <span>🔴 &lt;70%</span>
+        <span>🟣 Dam</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Suzuvchi sekundnomer -->
+  <div id="sw-panel" class="hidden">
+    <div class="sw-head">
+      <strong style="font-size:12.5px;color:#e2e8f0;">⏱ Sekundnomer</strong>
+      <button type="button" class="btn" style="padding:4px 8px;font-size:11px;color:var(--sky);" onclick="minimizeStopwatch()">↙ Kichraytir</button>
+    </div>
+    <div id="sw-display" class="sw-display tabular">00:00.0</div>
+    <div class="confirm-grid" style="margin-top:0;">
+      <button type="button" id="sw-toggle-btn" class="btn btn-green" style="padding:9px;" onclick="toggleStopwatch()">Boshlash</button>
+      <button type="button" class="btn" style="padding:9px;" onclick="resetStopwatch()">Nol</button>
+    </div>
+  </div>
+
+  <button type="button" id="sw-fab" aria-label="Sekundnomer" onclick="handleSwFabClick()">
+    <span style="font-size:15px;">⏱</span>
+    <span id="sw-fab-time" class="tabular" style="font-size:10px;">00:00</span>
+  </button>
+
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    function scrollToTopInstant() {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+
+    document.addEventListener('DOMContentLoaded', scrollToTopInstant);
+    window.addEventListener('load', scrollToTopInstant);
+    window.addEventListener('pageshow', scrollToTopInstant);
+
+    const DAYS_FULL = ['Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba', 'Yakshanba'];
+    const DAYS_SHORT = ['Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan', 'Yak'];
+    const MONTHS_UZ = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
+
+    const STATE_KEY = 'workout_reja_state_v4';
+    const HISTORY_KEY = 'workout_history_v1';
+    const FACT_DECK_KEY = 'ata_fact_deck';
+    const FACT_INDEX_KEY = 'ata_fact_index';
+
+    const WORKOUT_FACTS = [
+      "Pornografik kontentni ko'p ko'rish dofamin tizimini susaytirib, mashg'ulotga bo'lgan motivatsiya, diqqat va intizomni pasaytirishi mumkin.",
+      "6 soatdan kam uxlash mushaklar tiklanishini sekinlashtiradi va mashq paytida kuchni 20–30% gacha kamaytiradi.",
+      "Suv yetishmovchiligi (dehidratatsiya) yurak urishini tezlashtirib, chidamlilikni keskin tushirib yuboradi.",
+      "Spirtli ichimliklar mushak oqsili sintezini bloklaydi va tiklanish jarayonini bir necha kunga kechiktiradi.",
+      "Chekish va veyp o'pkaning kislorod qabul qilishini kamaytiradi, natijada kardio va og'ir podxodlarda tez charchaysiz.",
+      "Mashqdan oldin qizish (razminka) qilmaslik bo'g'im va mushak jarohatlari xavfini sezilarli oshiradi.",
+      "Doimiy stress va kortizol ko'tarilishi mushak o'sishiga to'sqinlik qilib, yog' to'planishini kuchaytiradi.",
+      "Mashqdan oldin ortiqcha shakar va tez uglevodlar qon shakarini keskin tushirib, tez holdan toydiradi.",
+      "Kun bo'yi harakatsiz o'tirish qon aylanishini sustlashtiradi va bel hamda tos mushaklarini zaiflashtiradi.",
+      "Noto'g'ri va tartibsiz ovqatlanish energiya yetishmovchiligiga olib kelib, mashg'ulot samaradorligini keskin pasaytiradi.",
+      "Kechqurun kofein ichish chuqur uyqu fazasini buzadi, bu esa tungi o'sish gormoni ishlab chiqarilishini kamaytiradi.",
+      "Dam olish kunlarisiz haddan tashqari mashq qilish (overtraining) surunkali charchoq va immunitet pasayishiga olib keladi.",
+      "Mashq paytida telefonga va ijtimoiy tarmoqlarga chalg'ish podxodlar orasidagi dam olishni cho'zib, intensivlikni tushiradi.",
+      "Oqsilsiz ovqatlanish mushak tolalarining tiklanishini sekinlashtiradi va qilingan mehnat samarasini kamaytiradi.",
+      "Mashqdan keyin cho'zilish (cool-down) qilmaslik mushaklarning qattiqlashishiga va og'riq uzoqroq davom etishiga sabab bo'ladi.",
+      "Bukchayib yurish va noto'g'ri qomat og'ir mashqlarda umurtqa pog'onasiga xavfli yuklama tushiradi.",
+      "Fast-food va transyog'lar tanada yallig'lanishni kuchaytirib, mashqdan keyingi tiklanishni qiyinlashtiradi.",
+      "Haddan tashqari tez va noto'g'ri texnika bilan bajarilgan repslar mushakni emas, bo'g'imlarni zo'riqtiradi.",
+      "Nonushtani yoki mashqdan oldingi yengil ovqatni o'tkazib yuborish mashg'ulot o'rtasida bosh aylanishi va holsizlik keltiradi.",
+      "Uxlashdan oldin telefon ekraniga uzoq tikilish melatoninni kamaytiradi va uyqu sifatini yomonlashtiradi.",
+      "Oyoq mashqlarini muntazam tashlab ketish umumiy gormonal muvozanat va tana kuchining sekin o'sishiga olib keladi.",
+      "Doimiy ravishda bir xil yuklama bilan mashq qilish mushaklarni o'rgatib qo'yadi va o'sishni to'xtatib qo'yadi.",
+      "Yurak urishi va nafas olishni nazorat qilmaslik og'ir podxodlarda bosim oshishiga va tez charchashga olib keladi.",
+      "Energetik ichimliklarga odatlanish yurakni ortiqcha zo'riqtiradi va vaqtinchalik kuchdan keyin kuchli charchoq beradi.",
+      "Kunning katta qismini yopiq, dim xonada o'tkazish kislorod yetishmovchiligi va doimiy lanjlikni keltirib chiqaradi.",
+      "Mashq paytida tushkun kayfiyat va salbiy fikrlar asab tizimini toliqtirib, natijalarni pasaytiradi.",
+      "Har kuni kech uxlash va tartibsiz rejim testosteron darajasining tabiiy ravishda pasayishiga sabab bo'ladi.",
+      "Qorin bo'shlig'i (kor) mushaklarini e'tiborsiz qoldirish og'ir mashqlarda bel jarohatlari ehtimolini oshiradi.",
+      "Jarohat yoki kuchli og'riq paytida zo'rlab mashq qilish kichik muammoni uzoq muddatli tanaffusga aylantiradi.",
+      "Rejasiz va natijalarni yozib bormasdan mashq qilish intizomni susaytirib, rivojlanishni sekinlashtiradi."
+    ];
+
+    let timeOffsetMs = 0;
+    let selectedDayIdx = 0;
+    let calendarMonthDate = new Date();
+    let selectedCalendarIso = '';
+    let editPlanMode = false;
+    let editingExerciseId = null;
+
+    let appState = loadState();
+    let historyMap = loadHistory();
+
+    // ==================== SAFE LOCAL STORAGE ====================
+    let storageWarnTimeout = null;
+    function safeSetItem(key, value) {
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch (_) {
+        const el = document.getElementById('storage-warning-toast');
+        if (el) {
+          el.textContent = "Xotira to'lgan yoki bloklangan — ma'lumot saqlanmadi!";
+          el.classList.remove('hidden');
+          clearTimeout(storageWarnTimeout);
+          storageWarnTimeout = setTimeout(() => el.classList.add('hidden'), 4500);
+        }
+        return false;
+      }
+    }
+
+    // ==================== UNDO TOAST (4 soniya) ====================
+    let undoSnapshot = null;
+    let undoTimeout = null;
+
+    function pushUndoSnapshot(message) {
+      undoSnapshot = {
+        state: JSON.parse(JSON.stringify(appState)),
+        history: JSON.parse(JSON.stringify(historyMap))
+      };
+      const toast = document.getElementById('undo-toast');
+      document.getElementById('undo-toast-text').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(undoTimeout);
+      undoTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        undoSnapshot = null;
+      }, 4000);
+    }
+
+    function performUndo() {
+      if (!undoSnapshot) return;
+      appState = undoSnapshot.state;
+      historyMap = undoSnapshot.history;
+      safeSetItem(STATE_KEY, JSON.stringify(appState));
+      safeSetItem(HISTORY_KEY, JSON.stringify(historyMap));
+      undoSnapshot = null;
+      clearTimeout(undoTimeout);
+      document.getElementById('undo-toast').classList.add('hidden');
+      renderAll();
+    }
+
+    // ==================== 1. SPLASH SCREEN ====================
+    let splashShowBtnTimeout = null;
+    let splashAutoCloseTimeout = null;
+    let splashHidden = false;
+
+    function getNextShuffledFact() {
+      const total = WORKOUT_FACTS.length;
+      let deck = [];
+      let idx = 0;
+
+      try {
+        const rawDeck = localStorage.getItem(FACT_DECK_KEY);
+        const rawIdx = localStorage.getItem(FACT_INDEX_KEY);
+        if (rawDeck) {
+          const parsed = JSON.parse(rawDeck);
+          if (Array.isArray(parsed) && parsed.length === total) {
+            deck = parsed;
+          }
+        }
+        idx = Number(rawIdx) || 0;
+      } catch (_) {
+        deck = [];
+        idx = 0;
+      }
+
+      if (deck.length !== total || idx < 0 || idx >= total) {
+        deck = Array.from({ length: total }, (_, i) => i);
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = deck[i];
+          deck[i] = deck[j];
+          deck[j] = temp;
+        }
+        idx = 0;
+      }
+
+      const factText = WORKOUT_FACTS[deck[idx]];
+      safeSetItem(FACT_DECK_KEY, JSON.stringify(deck));
+      safeSetItem(FACT_INDEX_KEY, String(idx + 1));
+      return factText;
+    }
+
+    function initSplashScreen() {
+      document.getElementById('splash-fact-text').textContent = getNextShuffledFact();
+
+      splashShowBtnTimeout = setTimeout(() => {
+        if (!splashHidden) {
+          document.getElementById('splash-progress-wrap').classList.add('hidden-bar');
+          document.getElementById('splash-skip-btn').classList.add('visible');
+        }
+      }, 5000);
+
+      splashAutoCloseTimeout = setTimeout(() => {
+        hideSplashScreen();
+      }, 20000);
+    }
+
+    function hideSplashScreen() {
+      if (splashHidden) return;
+      splashHidden = true;
+      clearTimeout(splashShowBtnTimeout);
+      clearTimeout(splashAutoCloseTimeout);
+      scrollToTopInstant();
+      setTimeout(scrollToTopInstant, 150);
+      const splash = document.getElementById('splash-screen');
+      splash.classList.add('splash-hide');
+      setTimeout(() => {
+        splash.classList.add('hidden');
+        scrollToTopInstant();
+      }, 620);
+    }
+
+    // ==================== 2. TOSHKENT VAQTI (UTC+5) ====================
+    function getTashkentNow() {
+      const nowUtcMs = Date.now() + timeOffsetMs;
+      const tzOffsetMs = new Date().getTimezoneOffset() * 60000;
+      return new Date(nowUtcMs + tzOffsetMs + 5 * 3600000);
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function formatIsoDate(d) {
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function formatDateDisplay(d) {
+      return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+    }
+
+    function getRealDayIdx() {
+      return (getTashkentNow().getDay() + 6) % 7;
+    }
+
+    async function syncInternetTime() {
+      try {
+        const res = await fetch('https://worldtimeapi.org/api/timezone/Asia/Tashkent');
+        if (res.ok) {
+          const data = await res.json();
+          const serverMs = new Date(data.datetime).getTime();
+          if (!Number.isNaN(serverMs)) {
+            timeOffsetMs = serverMs - Date.now();
+            selectedDayIdx = getRealDayIdx();
+            selectedCalendarIso = formatIsoDate(getTashkentNow());
+            calendarMonthDate = new Date(getTashkentNow().getFullYear(), getTashkentNow().getMonth(), 1);
+          }
+        }
+      } catch (_) {}
+      renderClock();
+      saveAndRecordTodayHistory();
+      renderAll();
+    }
+
+    function renderClock() {
+      const n = getTashkentNow();
+      document.getElementById('live-date-btn').textContent = formatDateDisplay(n);
+      document.getElementById('live-time-meta').textContent =
+        `${DAYS_FULL[getRealDayIdx()]} • ${pad(n.getHours())}:${pad(n.getMinutes())}`;
+    }
+
+    // ==================== LOCAL STORAGE DATA ====================
+    function createDefaultState() {
+      return {
+        restDuration: 30,
+        finishedDates: [],
+        days: [
+          {
+            isRestDay: false,
+            exercises: [
+              { id: 'ex_mon_1', name: 'Push-ups (Otjimaniya)', type: 'reps', sets: 3, value: 15, done: [false, false, false], weight: '', note: '' },
+              { id: 'ex_mon_2', name: 'Turnik (Pull-ups)', type: 'reps', sets: 3, value: 8, done: [false, false, false], weight: '', note: '' },
+              { id: 'ex_mon_3', name: 'Planka', type: 'time', sets: 3, value: 45, done: [false, false, false], weight: '', note: '' }
+            ]
+          },
+          {
+            isRestDay: false,
+            exercises: [
+              { id: 'ex_tue_1', name: "O'tirib-turish (Squat)", type: 'reps', sets: 4, value: 20, done: [false, false, false, false], weight: '', note: '' },
+              { id: 'ex_tue_2', name: "O'pka qadam (Lunge)", type: 'reps', sets: 3, value: 12, done: [false, false, false], weight: '', note: '' }
+            ]
+          },
+          {
+            isRestDay: false,
+            exercises: [
+              { id: 'ex_wed_1', name: 'Press (Crunch)', type: 'reps', sets: 3, value: 20, done: [false, false, false], weight: '', note: '' },
+              { id: 'ex_wed_2', name: 'Planka', type: 'time', sets: 3, value: 60, done: [false, false, false], weight: '', note: '' }
+            ]
+          },
+          {
+            isRestDay: false,
+            exercises: [
+              { id: 'ex_thu_1', name: 'Push-ups (Otjimaniya)', type: 'reps', sets: 4, value: 15, done: [false, false, false, false], weight: '', note: '' },
+              { id: 'ex_thu_2', name: 'Dips (Brus)', type: 'reps', sets: 3, value: 10, done: [false, false, false], weight: '', note: '' }
+            ]
+          },
+          {
+            isRestDay: false,
+            exercises: [
+              { id: 'ex_fri_1', name: 'Turnik (Pull-ups)', type: 'reps', sets: 4, value: 8, done: [false, false, false, false], weight: '', note: '' },
+              { id: 'ex_fri_2', name: 'Burpee', type: 'reps', sets: 3, value: 12, done: [false, false, false], weight: '', note: '' }
+            ]
+          },
+          {
+            isRestDay: false,
+            exercises: [
+              { id: 'ex_sat_1', name: "O'tirib-turish (Squat)", type: 'reps', sets: 3, value: 25, done: [false, false, false], weight: '', note: '' },
+              { id: 'ex_sat_2', name: 'Planka', type: 'time', sets: 3, value: 60, done: [false, false, false], weight: '', note: '' }
+            ]
+          },
+          {
+            isRestDay: true,
+            exercises: []
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.days) || parsed.days.length !== 7) return createDefaultState();
+        if (!Array.isArray(parsed.finishedDates)) parsed.finishedDates = [];
+        parsed.restDuration = Math.max(30, Number(parsed.restDuration) || 30);
+        return parsed;
+      } catch (_) {
+        return createDefaultState();
+      }
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function isTodayFinished() {
+      return appState.finishedDates.includes(formatIsoDate(getTashkentNow()));
+    }
+
+    function calcDayPercent(dayObj) {
+      if (dayObj.isRestDay) return null;
+      const totalSets = dayObj.exercises.reduce((sum, ex) => sum + ex.sets, 0);
+      if (!totalSets) return 0;
+      const doneSets = dayObj.exercises.reduce((sum, ex) => sum + ex.done.filter(Boolean).length, 0);
+      return Math.round((doneSets / totalSets) * 100);
+    }
+
+    function saveAndRecordTodayHistory() {
+      safeSetItem(STATE_KEY, JSON.stringify(appState));
+      const todayObj = appState.days[getRealDayIdx()];
+      const todayIso = formatIsoDate(getTashkentNow());
+      const existingNote = (historyMap[todayIso] && historyMap[todayIso].note) ? historyMap[todayIso].note : '';
+
+      if (todayObj.isRestDay) {
+        historyMap[todayIso] = { rest: true, note: existingNote };
+      } else {
+        historyMap[todayIso] = {
+          percent: calcDayPercent(todayObj),
+          rest: false,
+          note: existingNote,
+          exercises: todayObj.exercises.map(ex => ({
+            name: ex.name,
+            type: ex.type,
+            value: ex.value,
+            sets: ex.sets,
+            doneCount: ex.done.filter(Boolean).length,
+            weight: ex.weight || '',
+            note: ex.note || ''
+          }))
+        };
+      }
+      safeSetItem(HISTORY_KEY, JSON.stringify(historyMap));
+    }
+
+    function saveDailyNote(btnEl) {
+      const todayIso = formatIsoDate(getTashkentNow());
+      const val = document.getElementById('daily-note-input').value.trim();
+      if (!historyMap[todayIso]) {
+        historyMap[todayIso] = { rest: appState.days[getRealDayIdx()].isRestDay, percent: 0, exercises: [], note: val };
+      } else {
+        historyMap[todayIso].note = val;
+      }
+      safeSetItem(HISTORY_KEY, JSON.stringify(historyMap));
+      if (btnEl) {
+        const old = btnEl.textContent;
+        btnEl.textContent = '✓';
+        setTimeout(() => { btnEl.textContent = old; }, 1200);
+      }
+    }
+
+    function renderDailyNoteInput() {
+      const todayIso = formatIsoDate(getTashkentNow());
+      const note = (historyMap[todayIso] && historyMap[todayIso].note) ? historyMap[todayIso].note : '';
+      const input = document.getElementById('daily-note-input');
+      if (document.activeElement !== input) {
+        input.value = note;
+      }
+    }
+
+    // ==================== PR / OXIRGI NATIJA ====================
+    function getExerciseHistoryHint(exName) {
+      const todayIso = formatIsoDate(getTashkentNow());
+      const norm = exName.trim().toLowerCase();
+      const dates = Object.keys(historyMap).filter(d => d !== todayIso).sort().reverse();
+
+      let lastText = '';
+      let maxWeight = 0;
+
+      for (const iso of dates) {
+        const entry = historyMap[iso];
+        if (!entry || entry.rest || !Array.isArray(entry.exercises)) continue;
+        const found = entry.exercises.find(e => String(e.name || '').trim().toLowerCase() === norm);
+        if (found) {
+          if (!lastText && Number(found.doneCount) > 0) {
+            lastText = `Oxirgi: ${found.doneCount}×${found.value}`;
+          }
+          const w = parseFloat(found.weight);
+          if (!Number.isNaN(w) && w > maxWeight) {
+            maxWeight = w;
+          }
+        }
+      }
+
+      if (maxWeight > 0) return `Rekord: ${maxWeight} kg`;
+      return lastText;
+    }
+
+    // ==================== STREAK ====================
+    function calculateStreakStats() {
+      const today = getTashkentNow();
+      today.setHours(0, 0, 0, 0);
+
+      let current = 0;
+      const cursor = new Date(today);
+      for (let i = 0; i < 365; i++) {
+        const iso = formatIsoDate(cursor);
+        const entry = historyMap[iso];
+        if (entry && entry.rest) {
+          cursor.setDate(cursor.getDate() - 1);
+          continue;
+        }
+        if (entry && Number(entry.percent) >= 70) {
+          current += 1;
+          cursor.setDate(cursor.getDate() - 1);
+          continue;
+        }
+        if (i === 0) {
+          cursor.setDate(cursor.getDate() - 1);
+          continue;
+        }
+        break;
+      }
+
+      const dates = Object.keys(historyMap).sort();
+      let best = 0;
+      let run = 0;
+      let prevDate = null;
+
+      for (const iso of dates) {
+        const entry = historyMap[iso];
+        const d = new Date(iso + 'T00:00:00');
+        if (prevDate && Math.round((d - prevDate) / 86400000) > 1) run = 0;
+        if (entry && entry.rest) {
+          prevDate = d;
+          continue;
+        }
+        if (entry && Number(entry.percent) >= 70) {
+          run += 1;
+          if (run > best) best = run;
+        } else {
+          run = 0;
+        }
+        prevDate = d;
+      }
+
+      if (current > best) best = current;
+      return { current, best };
+    }
+
+    function renderStreakBadge() {
+      const { current, best } = calculateStreakStats();
+      document.getElementById('streak-badge').textContent = `🔥 ${current} kun ketma-ket • Rekord: ${best}`;
+    }
+
+    // ==================== QULF VA TAHRIRLASH REJIMI ====================
+    function getDateLockState() {
+      const realIdx = getRealDayIdx();
+      if (selectedDayIdx === realIdx) {
+        if (isTodayFinished()) {
+          return { locked: true, message: 'Bugungi kunni tugatdingiz' };
+        }
+        return { locked: false, message: '' };
+      }
+      if (selectedDayIdx > realIdx) return { locked: true, message: 'Bu kun hali kelmadi' };
+      return { locked: true, message: "Bu kunning muddati o'tgan" };
+    }
+
+    function canModifyPlan() {
+      return editPlanMode || !getDateLockState().locked;
+    }
+
+    function toggleEditPlanMode() {
+      editPlanMode = !editPlanMode;
+      if (!editPlanMode) closeExerciseForm();
+      renderAll();
+    }
+
+    function toggleRestDay() {
+      if (!canModifyPlan()) return;
+      appState.days[selectedDayIdx].isRestDay = !appState.days[selectedDayIdx].isRestDay;
+      saveAndRecordTodayHistory();
+      renderAll();
+    }
+
+    // ==================== DAM OLISH VAQTI (MIN 30s) ====================
+    function renderRestConfigSummary() {
+      const sec = Math.max(30, Number(appState.restDuration) || 30);
+      appState.restDuration = sec;
+      document.getElementById('rest-summary-label').textContent = `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`;
+      document.getElementById('rest-min-input').value = Math.floor(sec / 60);
+      document.getElementById('rest-sec-input').value = sec % 60;
+    }
+
+    function toggleRestConfig() {
+      const panel = document.getElementById('rest-config-panel');
+      const willOpen = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !willOpen);
+      document.getElementById('rest-config-chevron').textContent = willOpen ? '▲' : '▼';
+    }
+
+    function saveGlobalRestDuration() {
+      const m = Math.max(0, Math.min(60, Number(document.getElementById('rest-min-input').value) || 0));
+      const s = Math.max(0, Math.min(59, Number(document.getElementById('rest-sec-input').value) || 0));
+      appState.restDuration = Math.max(30, m * 60 + s);
+      saveAndRecordTodayHistory();
+      renderRestConfigSummary();
+      document.getElementById('rest-config-panel').classList.add('hidden');
+      document.getElementById('rest-config-chevron').textContent = '▼';
+    }
+
+    // ==================== OVOZ, VIBRATSIYA VA YASHIL CHIROQ ====================
+    function playBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        gain.gain.value = 0.16;
+        osc.start();
+        setTimeout(() => {
+          try {
+            osc.stop();
+            ctx.close();
+          } catch (_) {}
+        }, 320);
+      } catch (_) {}
+    }
+
+    function triggerVibration() {
+      try {
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      } catch (_) {}
+    }
+
+    function triggerGreenFlash() {
+      const overlay = document.getElementById('green-flash-overlay');
+      const banner = document.getElementById('flash-banner');
+      overlay.classList.add('active');
+      banner.classList.remove('hidden');
+      setTimeout(() => overlay.classList.remove('active'), 500);
+      setTimeout(() => banner.classList.add('hidden'), 1800);
+    }
+
+    // ==================== MAJBURIY DAM OLISH MODALI ====================
+    let restInterval = null;
+    let restRemaining = 0;
+
+    function openMandatoryRestModal(exName, setIdx) {
+      clearInterval(restInterval);
+      restRemaining = Math.max(30, Number(appState.restDuration) || 30);
+      document.getElementById('rest-modal-sub').textContent = `${exName} — ${setIdx + 1}-podxod tugadi. Dam oling!`;
+      document.getElementById('rest-countdown').textContent = `${pad(Math.floor(restRemaining / 60))}:${pad(restRemaining % 60)}`;
+      const modal = document.getElementById('rest-modal');
+      modal.classList.remove('hidden');
+
+      restInterval = setInterval(() => {
+        restRemaining -= 1;
+        document.getElementById('rest-countdown').textContent = `${pad(Math.floor(restRemaining / 60))}:${pad(restRemaining % 60)}`;
+        if (restRemaining <= 0) {
+          clearInterval(restInterval);
+          restInterval = null;
+          modal.classList.add('hidden');
+          playBeep();
+          triggerVibration();
+          triggerGreenFlash();
+        }
+      }, 1000);
+    }
+
+    // ==================== ODDIY PODXOD TASDIQ OYNASI (TAYMERSIZ) ====================
+    let pendingSetConfirm = null;
+
+    function openSetConfirmModal(exId, setIdx, exName) {
+      pendingSetConfirm = { exId, setIdx };
+      document.getElementById('set-confirm-sub').textContent = `${exName} — ${setIdx + 1}-podxod`;
+      document.getElementById('set-confirm-modal').classList.remove('hidden');
+    }
+
+    function cancelSetConfirm() {
+      pendingSetConfirm = null;
+      document.getElementById('set-confirm-modal').classList.add('hidden');
+    }
+
+    function confirmRegularSet() {
+      if (!pendingSetConfirm) return;
+      const { exId, setIdx } = pendingSetConfirm;
+      pendingSetConfirm = null;
+      document.getElementById('set-confirm-modal').classList.add('hidden');
+
+      const dayObj = appState.days[selectedDayIdx];
+      const ex = dayObj.exercises.find(e => e.id === exId);
+      if (!ex) return;
+
+      pushUndoSnapshot('Podxod bajarildi');
+      ex.done[setIdx] = true;
+      saveAndRecordTodayHistory();
+      renderAll();
+      openMandatoryRestModal(ex.name, setIdx);
+    }
+
+    // ==================== 10s TASDIQ OYNASI ====================
+    let pendingFinish = null;
+    let confirmInterval = null;
+
+    function isLastSetOfLastExercise(dayObj, exId, setIdx) {
+      if (!dayObj.exercises.length) return false;
+      const lastEx = dayObj.exercises[dayObj.exercises.length - 1];
+      return lastEx.id === exId && setIdx === lastEx.sets - 1;
+    }
+
+    function openFinishConfirmModal(exId, setIdx) {
+      pendingFinish = { exId, setIdx };
+      let secondsLeft = 10;
+      const yesBtn = document.getElementById('confirm-yes-btn');
+      yesBtn.disabled = true;
+      yesBtn.textContent = `Ha (${secondsLeft}s)`;
+      document.getElementById('finish-confirm-modal').classList.remove('hidden');
+
+      clearInterval(confirmInterval);
+      confirmInterval = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft > 0) {
+          yesBtn.textContent = `Ha (${secondsLeft}s)`;
+        } else {
+          clearInterval(confirmInterval);
+          confirmInterval = null;
+          yesBtn.disabled = false;
+          yesBtn.textContent = 'Ha';
+        }
+      }, 1000);
+    }
+
+    function cancelFinishDay() {
+      clearInterval(confirmInterval);
+      confirmInterval = null;
+      pendingFinish = null;
+      document.getElementById('finish-confirm-modal').classList.add('hidden');
+    }
+
+    function confirmFinishDay() {
+      if (!pendingFinish) return;
+      const { exId, setIdx } = pendingFinish;
+      clearInterval(confirmInterval);
+      confirmInterval = null;
+      pendingFinish = null;
+      document.getElementById('finish-confirm-modal').classList.add('hidden');
+
+      const dayObj = appState.days[selectedDayIdx];
+      const ex = dayObj.exercises.find(e => e.id === exId);
+      if (!ex) return;
+
+      ex.done[setIdx] = true;
+      saveAndRecordTodayHistory();
+      renderAll();
+      openDaySummaryModal(dayObj);
+    }
+
+    // ==================== KUN YAKUNI NATIJA MODALI ====================
+    let celebrationCleanupTimer = null;
+
+    function clearCelebrationBurst() {
+      clearTimeout(celebrationCleanupTimer);
+      celebrationCleanupTimer = null;
+      const layer = document.getElementById('celebration-layer');
+      if (layer) layer.innerHTML = '';
+    }
+
+    function triggerPerfectCelebration() {
+      // 1 ta uzun + 2 ta qisqa vibratsiya
+      if (navigator.vibrate) {
+        try {
+          navigator.vibrate([450, 120, 120, 100, 120]);
+        } catch (e) {}
+      }
+
+      const layer = document.getElementById('celebration-layer');
+      if (!layer) return;
+      clearCelebrationBurst();
+
+      const emojis = ['🔥', '💪'];
+      const total = 34;
+      let maxDurMs = 2600;
+
+      for (let i = 0; i < total; i++) {
+        const el = document.createElement('span');
+        el.className = 'celebration-emoji';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+        const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.35;
+        const spreadX = Math.cos(angle) * (110 + Math.random() * 190);
+        const peakY = -(140 + Math.random() * 220) + Math.sin(angle) * 60;
+        const endX = spreadX * (1.15 + Math.random() * 0.35);
+        const endY = peakY + 260 + Math.random() * 200;
+        const scale = 0.85 + Math.random() * 0.7;
+        const rot = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 45);
+        const dur = 2.2 + Math.random() * 1.0;
+        const delay = Math.random() * 0.22;
+
+        el.style.fontSize = `${Math.round(24 + Math.random() * 14)}px`;
+        el.style.setProperty('--tx', `${Math.round(spreadX)}px`);
+        el.style.setProperty('--ty-peak', `${Math.round(peakY)}px`);
+        el.style.setProperty('--tx-end', `${Math.round(endX)}px`);
+        el.style.setProperty('--ty-end', `${Math.round(endY)}px`);
+        el.style.setProperty('--sc', scale.toFixed(2));
+        el.style.setProperty('--rot', `${Math.round(rot)}deg`);
+        el.style.setProperty('--dur', `${dur.toFixed(2)}s`);
+        el.style.animationDelay = `${delay.toFixed(2)}s`;
+
+        layer.appendChild(el);
+
+        const totalMs = Math.ceil((dur + delay) * 1000) + 120;
+        if (totalMs > maxDurMs) maxDurMs = totalMs;
+      }
+
+      celebrationCleanupTimer = setTimeout(clearCelebrationBurst, maxDurMs);
+    }
+
+    function openDaySummaryModal(dayObj) {
+      const pct = calcDayPercent(dayObj) ?? 0;
+      const badge = document.getElementById('summary-badge');
+      const headline = document.getElementById('summary-headline');
+      const critique = document.getElementById('summary-critique');
+      const motivation = document.getElementById('summary-motivation');
+
+      headline.textContent = `Siz bu kungi rejaning ${pct}% ini bajardingiz.`;
+      if (pct >= 100) {
+        badge.textContent = "100% • A'LO";
+        badge.className = 'pill pill-green';
+        critique.textContent = "Barakalla! Bugungi barcha mashq va podxodlarni 100% oxirigacha yetkazdingiz.";
+        motivation.textContent = "Shu tempni saqlang — harakatdan to'xtamang!";
+      } else if (pct >= 70) {
+        badge.textContent = '70–99% • NORMA';
+        badge.className = 'pill pill-yellow';
+        critique.textContent = "Minimal normaga yetdingiz, lekin to'liq natijagacha ozgina yetmadi — bo'shashmang.";
+        motivation.textContent = "Shunday bo'lsa-da, harakatdan to'xtamang!";
+      } else {
+        badge.textContent = '<70% • PAST';
+        badge.className = 'pill pill-red';
+        critique.textContent = "70% lik kunlik normadan past natija. Rejani chala qoldirish odatga aylanmasin.";
+        motivation.textContent = "Shunday bo'lsa-da, harakatdan to'xtamang!";
+      }
+      document.getElementById('day-summary-modal').classList.remove('hidden');
+
+      if (pct >= 100) {
+        triggerPerfectCelebration();
+      } else {
+        clearCelebrationBurst();
+      }
+    }
+
+    function closeDaySummaryModal() {
+      clearCelebrationBurst();
+      document.getElementById('day-summary-modal').classList.add('hidden');
+      const todayIso = formatIsoDate(getTashkentNow());
+      if (selectedDayIdx === getRealDayIdx() && !appState.finishedDates.includes(todayIso)) {
+        appState.finishedDates.push(todayIso);
+        editPlanMode = false;
+        saveAndRecordTodayHistory();
+        renderAll();
+      }
+    }
+
+    // ==================== MASHQLAR BILAN ISHLASH ====================
+    function toggleSet(exId, setIdx) {
+      if (getDateLockState().locked) return;
+      const dayObj = appState.days[selectedDayIdx];
+      const ex = dayObj.exercises.find(e => e.id === exId);
+      if (!ex) return;
+
+      const wasDone = ex.done[setIdx];
+      if (!wasDone) {
+        if (isLastSetOfLastExercise(dayObj, exId, setIdx)) {
+          openFinishConfirmModal(exId, setIdx);
+        } else {
+          openSetConfirmModal(exId, setIdx, ex.name);
+        }
+        return;
+      }
+
+      pushUndoSnapshot('Podxod bekor qilindi');
+      ex.done[setIdx] = false;
+      saveAndRecordTodayHistory();
+      renderAll();
+    }
+
+    function openNewExerciseForm() {
+      if (!canModifyPlan()) return;
+      editingExerciseId = null;
+      document.getElementById('form-mode-label').textContent = "Yangi mashq qo'shish";
+      document.getElementById('ex-name').value = '';
+      document.getElementById('ex-type').value = 'reps';
+      document.getElementById('ex-sets').value = 3;
+      document.getElementById('ex-val').value = 12;
+      document.getElementById('ex-weight').value = '';
+      document.getElementById('ex-note').value = '';
+      document.getElementById('add-exercise-panel').classList.remove('hidden');
+      document.getElementById('ex-name').focus();
+    }
+
+    function openEditExerciseForm(exId) {
+      if (!canModifyPlan()) return;
+      const ex = appState.days[selectedDayIdx].exercises.find(e => e.id === exId);
+      if (!ex) return;
+      editingExerciseId = exId;
+      document.getElementById('form-mode-label').textContent = 'Mashqni tahrirlash';
+      document.getElementById('ex-name').value = ex.name;
+      document.getElementById('ex-type').value = ex.type;
+      document.getElementById('ex-sets').value = ex.sets;
+      document.getElementById('ex-val').value = ex.value;
+      document.getElementById('ex-weight').value = ex.weight || '';
+      document.getElementById('ex-note').value = ex.note || '';
+      const panel = document.getElementById('add-exercise-panel');
+      panel.classList.remove('hidden');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function closeExerciseForm() {
+      editingExerciseId = null;
+      document.getElementById('add-exercise-panel').classList.add('hidden');
+    }
+
+    function handleSaveExercise(event) {
+      event.preventDefault();
+      if (!canModifyPlan()) return;
+
+      const name = document.getElementById('ex-name').value.trim();
+      const type = document.getElementById('ex-type').value;
+      const sets = Math.max(1, Math.min(20, Number(document.getElementById('ex-sets').value) || 3));
+      const value = Math.max(1, Math.min(600, Number(document.getElementById('ex-val').value) || 10));
+      const weight = document.getElementById('ex-weight').value.trim();
+      const note = document.getElementById('ex-note').value.trim();
+      if (!name) return;
+
+      const list = appState.days[selectedDayIdx].exercises;
+
+      if (editingExerciseId) {
+        const ex = list.find(e => e.id === editingExerciseId);
+        if (ex) {
+          ex.name = name;
+          ex.type = type;
+          ex.value = value;
+          ex.weight = weight;
+          ex.note = note;
+          if (sets !== ex.sets) {
+            const newDone = Array(sets).fill(false);
+            for (let i = 0; i < Math.min(ex.done.length, sets); i++) newDone[i] = ex.done[i];
+            ex.sets = sets;
+            ex.done = newDone;
+          }
+        }
+      } else {
+        list.push({
+          id: 'ex_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          name, type, sets, value, weight, note,
+          done: Array(sets).fill(false)
+        });
+      }
+
+      closeExerciseForm();
+      saveAndRecordTodayHistory();
+      renderAll();
+    }
+
+    function moveExercise(exId, delta) {
+      if (!editPlanMode) return;
+      const list = appState.days[selectedDayIdx].exercises;
+      const idx = list.findIndex(e => e.id === exId);
+      const target = idx + delta;
+      if (idx < 0 || target < 0 || target >= list.length) return;
+      const temp = list[idx];
+      list[idx] = list[target];
+      list[target] = temp;
+      saveAndRecordTodayHistory();
+      renderAll();
+    }
+
+    function deleteExercise(exId) {
+      if (!canModifyPlan()) return;
+      const dayObj = appState.days[selectedDayIdx];
+      const ex = dayObj.exercises.find(e => e.id === exId);
+      if (!ex) return;
+      pushUndoSnapshot(`"${ex.name}" o'chirildi`);
+      dayObj.exercises = dayObj.exercises.filter(e => e.id !== exId);
+      saveAndRecordTodayHistory();
+      renderAll();
+    }
+
+    function selectDay(idx) {
+      selectedDayIdx = idx;
+      closeExerciseForm();
+      renderAll();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== ASOSIY RENDER ====================
+    function renderAll() {
+      renderRestConfigSummary();
+      renderStreakBadge();
+      renderDailyNoteInput();
+
+      const realIdx = getRealDayIdx();
+      document.getElementById('week-bar').innerHTML = DAYS_SHORT.map((label, i) => {
+        const dObj = appState.days[i];
+        const meta = dObj.isRestDay ? '🌙 Dam' : `${calcDayPercent(dObj)}%`;
+        return `
+          <button type="button" onclick="selectDay(${i})"
+            class="day-tab ${i === selectedDayIdx ? 'active' : ''} ${i === realIdx ? 'today' : ''}">
+            <div class="day-tab-label">${label}</div>
+            <div class="day-tab-meta tabular">${meta}</div>
+          </button>
+        `;
+      }).join('');
+
+      const dayObj = appState.days[selectedDayIdx];
+      const dayPct = calcDayPercent(dayObj);
+      document.getElementById('day-summary-title').textContent = `${DAYS_FULL[selectedDayIdx]} progressi`;
+      document.getElementById('day-percent-text').textContent = dayObj.isRestDay ? 'Dam kuni' : `${dayPct}%`;
+      document.getElementById('day-progress-bar').style.width = dayObj.isRestDay ? '100%' : `${dayPct}%`;
+
+      const activeDays = appState.days.filter(d => !d.isRestDay);
+      const weekAvg = activeDays.length
+        ? Math.round(activeDays.reduce((s, d) => s + calcDayPercent(d), 0) / activeDays.length)
+        : 100;
+      document.getElementById('week-percent-text').textContent = `${weekAvg}%`;
+
+      const lock = getDateLockState();
+      const showOverlay = lock.locked && !editPlanMode;
+      const editBtn = document.getElementById('edit-plan-btn');
+
+      editBtn.textContent = editPlanMode ? '✅ Tahrirlashni tugatish' : '✏️ Rejani tahrirlash';
+      editBtn.classList.toggle('active', editPlanMode);
+      document.getElementById('edit-mode-banner').classList.toggle('hidden', !editPlanMode);
+
+      document.getElementById('date-lock-overlay').classList.toggle('hidden', !showOverlay);
+      document.getElementById('date-lock-message').textContent = lock.message;
+      document.getElementById('editable-area').classList.toggle('lock-blur', showOverlay);
+
+      const canEdit = canModifyPlan();
+      document.getElementById('rest-day-btn').disabled = !canEdit;
+      document.getElementById('add-toggle-btn').disabled = !canEdit;
+      if (!canEdit) closeExerciseForm();
+
+      const restCard = document.getElementById('rest-day-card');
+      const listEl = document.getElementById('exercise-list');
+
+      if (dayObj.isRestDay) {
+        restCard.classList.remove('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+
+      restCard.classList.add('hidden');
+      if (!dayObj.exercises.length) {
+        listEl.innerHTML = `
+          <div class="card" style="text-align:center;color:var(--muted);font-size:13px;">
+            Bu kunga hali mashq qo'shilmagan. Pastdagi "＋ Mashq qo'shish" tugmasini bosing.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = dayObj.exercises.map((ex, idx) => {
+        const unitLabel = ex.type === 'time' ? 'soniya' : 'reps';
+        const hasWeight = ex.weight !== undefined && ex.weight !== null && String(ex.weight).trim() !== '';
+        const hasNote = ex.note !== undefined && ex.note !== null && String(ex.note).trim() !== '';
+        const prHint = getExerciseHistoryHint(ex.name);
+
+        const badgesHtml = (hasWeight || prHint || hasNote)
+          ? `<div class="ex-badges">
+               ${hasWeight ? `<span class="ex-weight-badge tabular">⚖️ ${escapeHtml(ex.weight)} kg</span>` : ''}
+               ${prHint ? `<span class="ex-pr-badge tabular">${escapeHtml(prHint)}</span>` : ''}
+               ${hasNote ? `<span class="ex-note-text">${escapeHtml(ex.note)}</span>` : ''}
+             </div>`
+          : '';
+
+        const editControlsHtml = editPlanMode
+          ? `
+             <button type="button" class="btn-icon-sm" ${idx === 0 ? 'disabled' : ''} title="Yuqoriga" onclick="moveExercise('${ex.id}', -1)">↑</button>
+             <button type="button" class="btn-icon-sm" ${idx === dayObj.exercises.length - 1 ? 'disabled' : ''} title="Pastga" onclick="moveExercise('${ex.id}', 1)">↓</button>
+             <button type="button" class="btn-icon-sm" title="Tahrirlash" onclick="openEditExerciseForm('${ex.id}')">✏️</button>
+            `
+          : '';
+
+        const setBtns = ex.done.map((isDone, sIdx) => `
+          <button type="button" ${lock.locked ? 'disabled' : ''} onclick="toggleSet('${ex.id}', ${sIdx})"
+            class="set-btn ${isDone ? 'done' : ''}">
+            ${isDone ? '✓' : sIdx + 1}
+          </button>
+        `).join('');
+
+        return `
+          <article class="exercise-card">
+            <div class="ex-head">
+              <div style="min-width:0;">
+                <h3 class="ex-title">${escapeHtml(ex.name)}</h3>
+                <p class="ex-meta">${ex.sets} podxod × ${ex.value} ${unitLabel}</p>
+                ${badgesHtml}
+              </div>
+              <div class="ex-actions">
+                ${editControlsHtml}
+                <button type="button" ${!canEdit ? 'disabled' : ''} class="btn-del" title="O'chirish" onclick="deleteExercise('${ex.id}')">✕</button>
+              </div>
+            </div>
+            <div class="sets-row">${setBtns}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== KALENDAR VA EXPORT/IMPORT ====================
+    function openCalendarModal() {
+      selectedCalendarIso = formatIsoDate(getTashkentNow());
+      calendarMonthDate = new Date(getTashkentNow().getFullYear(), getTashkentNow().getMonth(), 1);
+      document.getElementById('backup-status').classList.add('hidden');
+      document.getElementById('calendar-modal').classList.remove('hidden');
+      renderCalendar();
+    }
+
+    function closeCalendarModal() {
+      document.getElementById('calendar-modal').classList.add('hidden');
+    }
+
+    function shiftCalendarMonth(delta) {
+      calendarMonthDate = new Date(calendarMonthDate.getFullYear(), calendarMonthDate.getMonth() + delta, 1);
+      renderCalendar();
+    }
+
+    function selectCalendarDate(iso) {
+      selectedCalendarIso = iso;
+      renderCalendar();
+    }
+
+    function getRingColor(entry) {
+      if (!entry) return '#334155';
+      if (entry.rest) return '#6366f1';
+      if (entry.percent >= 100) return '#22c55e';
+      if (entry.percent >= 70) return '#eab308';
+      return '#ef4444';
+    }
+
+    function getPillClass(pct) {
+      if (pct >= 100) return 'pill-green';
+      if (pct >= 70) return 'pill-yellow';
+      return 'pill-red';
+    }
+
+    function formatHumanDate(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return `${pad(d)}.${pad(m)}.${y}`;
+    }
+
+    function renderCalendarDetail(iso) {
+      const detailEl = document.getElementById('calendar-day-detail');
+      const entry = historyMap[iso];
+
+      if (!entry) {
+        detailEl.innerHTML = `
+          <div style="font-size:12.5px;font-weight:800;margin-bottom:4px;">${formatHumanDate(iso)}</div>
+          <p style="margin:0;font-size:12px;color:var(--muted);">Bu sana uchun saqlangan ma'lumot yo'q.</p>
+        `;
+        return;
+      }
+
+      const noteHtml = entry.note
+        ? `<div class="cal-detail-note">📝 ${escapeHtml(entry.note)}</div>`
+        : '';
+
+      if (entry.rest) {
+        detailEl.innerHTML = `
+          <div class="cal-detail-head">
+            <strong style="font-size:13px;">${formatHumanDate(iso)}</strong>
+            <span class="pill pill-indigo" style="margin:0;">🌙 Dam olish</span>
+          </div>
+          ${noteHtml}
+          <p style="margin:0;font-size:12px;color:var(--muted);">Bu kun dam olish kuni sifatida belgilangan.</p>
+        `;
+        return;
+      }
+
+      const pct = Number(entry.percent) || 0;
+      const exList = Array.isArray(entry.exercises) ? entry.exercises : [];
+
+      if (!exList.length) {
+        detailEl.innerHTML = `
+          <div class="cal-detail-head">
+            <strong style="font-size:13px;">${formatHumanDate(iso)}</strong>
+            <span class="pill ${getPillClass(pct)} tabular" style="margin:0;">${pct}%</span>
+          </div>
+          ${noteHtml}
+          <p style="margin:0;font-size:12px;color:var(--muted);">Bu kunga mashqlar tafsiloti saqlanmagan.</p>
+        `;
+        return;
+      }
+
+      const rowsHtml = exList.map(ex => {
+        const total = Number(ex.sets) || 0;
+        const done = Number(ex.doneCount) || 0;
+        const ratio = total > 0 ? Math.round((done / total) * 100) : 0;
+        const unit = ex.type === 'time' ? 'soniya' : 'reps';
+        const weightPart = ex.weight ? ` • ⚖️ ${escapeHtml(ex.weight)} kg` : '';
+        const notePart = ex.note ? `<div style="font-size:10.5px;color:#cbd5e1;font-style:italic;margin-top:2px;">${escapeHtml(ex.note)}</div>` : '';
+        return `
+          <div class="cal-detail-row">
+            <div style="min-width:0;">
+              <div style="font-size:12.5px;font-weight:700;color:#f1f5f9;">${escapeHtml(ex.name)}</div>
+              <div style="font-size:11px;color:var(--muted);">${ex.value} ${unit}${weightPart}</div>
+              ${notePart}
+            </div>
+            <span class="pill ${getPillClass(ratio)} tabular" style="margin:0;flex-shrink:0;">${done}/${total} podxod</span>
+          </div>
+        `;
+      }).join('');
+
+      detailEl.innerHTML = `
+        <div class="cal-detail-head">
+          <strong style="font-size:13px;">${formatHumanDate(iso)}</strong>
+          <span class="pill ${getPillClass(pct)} tabular" style="margin:0;">${pct}%</span>
+        </div>
+        ${noteHtml}
+        <div style="max-height:150px;overflow-y:auto;">${rowsHtml}</div>
+      `;
+    }
+
+    function renderCalendar() {
+      const y = calendarMonthDate.getFullYear();
+      const m = calendarMonthDate.getMonth();
+      document.getElementById('calendar-month-title').textContent = `${MONTHS_UZ[m]} ${y}`;
+
+      const firstDayIdx = (new Date(y, m, 1).getDay() + 6) % 7;
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      let html = '';
+      let perfectDays = 0;
+      let totalSetsDone = 0;
+
+      for (let i = 0; i < firstDayIdx; i++) html += '<div></div>';
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${y}-${pad(m + 1)}-${pad(d)}`;
+        const entry = historyMap[iso];
+        if (entry && !entry.rest) {
+          if (Number(entry.percent) >= 100) perfectDays += 1;
+          if (Array.isArray(entry.exercises)) {
+            totalSetsDone += entry.exercises.reduce((s, e) => s + (Number(e.doneCount) || 0), 0);
+          }
+        }
+
+        const color = getRingColor(entry);
+        const pct = entry?.rest ? 100 : (entry?.percent || 0);
+        const r = 16;
+        const c = 2 * Math.PI * r;
+        const dash = (pct / 100) * c;
+        const label = entry?.rest ? '🌙' : (entry ? `${pct}%` : '—');
+        const isSelected = iso === selectedCalendarIso;
+
+        html += `
+          <button type="button" class="cal-day-btn ${isSelected ? 'selected' : ''}" onclick="selectCalendarDate('${iso}')">
+            <svg width="38" height="38" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="${r}" fill="none" stroke="#1e293b" stroke-width="3.5" />
+              <circle cx="20" cy="20" r="${r}" fill="none" stroke="${color}" stroke-width="3.5"
+                stroke-dasharray="${dash} ${c}" stroke-linecap="round" transform="rotate(-90 20 20)" />
+              <text x="20" y="23.5" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-weight="700">${label}</text>
+            </svg>
+            <span style="font-size:10px;font-weight:${isSelected ? '800' : '600'};">${d}</span>
+          </button>
+        `;
+      }
+
+      document.getElementById('cal-month-summary').innerHTML =
+        `<span>🟢 100% kunlar: <strong>${perfectDays}</strong></span><span>✅ Jami podxod: <strong>${totalSetsDone}</strong></span>`;
+      document.getElementById('calendar-grid').innerHTML = html;
+      renderCalendarDetail(selectedCalendarIso);
+    }
+
+    function showBackupStatus(msg, isError) {
+      const el = document.getElementById('backup-status');
+      el.textContent = msg;
+      el.style.color = isError ? '#f87171' : '#4ade80';
+      el.classList.remove('hidden');
+    }
+
+    function exportBackupJson() {
+      try {
+        const payload = {
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          state: appState,
+          history: historyMap
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ata-workout-backup-${formatIsoDate(getTashkentNow())}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showBackupStatus('Saqlandi!', false);
+      } catch (_) {
+        showBackupStatus('Xatolik!', true);
+      }
+    }
+
+    function triggerImportBackup() {
+      const input = document.getElementById('backup-file-input');
+      input.value = '';
+      input.click();
+    }
+
+    function handleImportBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object' || !parsed.state || !Array.isArray(parsed.state.days)) {
+            showBackupStatus("Noto'g'ri fayl!", true);
+            return;
+          }
+          appState = parsed.state;
+          historyMap = parsed.history && typeof parsed.history === 'object' ? parsed.history : {};
+          safeSetItem(STATE_KEY, JSON.stringify(appState));
+          safeSetItem(HISTORY_KEY, JSON.stringify(historyMap));
+          renderAll();
+          renderCalendar();
+          showBackupStatus('Tiklandi!', false);
+        } catch (_) {
+          showBackupStatus('Xatolik!', true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== SUZUVCHI SEKUNDNOMER ====================
+    let swRunning = false;
+    let swElapsedMs = 0;
+    let swLastTs = 0;
+    let swRafId = null;
+    let swMinimized = false;
+
+    function formatSw(ms) {
+      const tenthsTotal = Math.floor(ms / 100);
+      const tenths = tenthsTotal % 10;
+      const secs = Math.floor(tenthsTotal / 10) % 60;
+      const mins = Math.floor(tenthsTotal / 600);
+      return `${pad(mins)}:${pad(secs)}.${tenths}`;
+    }
+
+    function tickStopwatch(ts) {
+      if (!swRunning) return;
+      swElapsedMs += ts - swLastTs;
+      swLastTs = ts;
+      const formatted = formatSw(swElapsedMs);
+      document.getElementById('sw-display').textContent = formatted;
+      document.getElementById('sw-fab-time').textContent = formatted.slice(0, 5);
+      swRafId = requestAnimationFrame(tickStopwatch);
+    }
+
+    function toggleStopwatch() {
+      swRunning = !swRunning;
+      document.getElementById('sw-toggle-btn').textContent = swRunning ? 'Pauza' : 'Boshlash';
+      if (swRunning) {
+        swLastTs = performance.now();
+        swRafId = requestAnimationFrame(tickStopwatch);
+      } else {
+        cancelAnimationFrame(swRafId);
+      }
+    }
+
+    function resetStopwatch() {
+      swRunning = false;
+      swElapsedMs = 0;
+      cancelAnimationFrame(swRafId);
+      document.getElementById('sw-toggle-btn').textContent = 'Boshlash';
+      document.getElementById('sw-display').textContent = '00:00.0';
+      document.getElementById('sw-fab-time').textContent = '00:00';
+    }
+
+    function minimizeStopwatch() {
+      swMinimized = true;
+      document.getElementById('sw-panel').classList.add('hidden');
+    }
+
+    function handleSwFabClick() {
+      const panel = document.getElementById('sw-panel');
+      if (swMinimized) {
+        swMinimized = false;
+        panel.classList.remove('hidden');
+        return;
+      }
+      panel.classList.toggle('hidden');
+    }
+
+    // ==================== ISHGA TUSHIRISH ====================
+    selectedDayIdx = getRealDayIdx();
+    selectedCalendarIso = formatIsoDate(getTashkentNow());
+    calendarMonthDate = new Date(getTashkentNow().getFullYear(), getTashkentNow().getMonth(), 1);
+
+    initSplashScreen();
+    renderClock();
+    saveAndRecordTodayHistory();
+    renderAll();
+    scrollToTopInstant();
+    syncInternetTime();
+    setInterval(renderClock, 15000);
+  </script>
+</body>
+</html>

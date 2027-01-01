@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.stetchkovx.twa",
+      "sha256_cert_fingerprints": [
+        "38:D1:75:84:C9:1A:19:D2:2E:BE:24:E2:3A:22:24:27:0A:46:0F:0B:74:DB:71:9C:78:52:5F:D9:1E:10:58:B9"
+      ]
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "ATA Workout",
+  "short_name": "ATA Workout",
+  "description": "O'zbek tilidagi kundalik mashq va dam olish taymeri ilovasi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060913",
+  "theme_color": "#060913"
+}
